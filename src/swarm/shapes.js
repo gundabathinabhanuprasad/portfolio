@@ -88,7 +88,6 @@ export async function buildShapes(count) {
     home: sampleGeometry(text, count),
     about: sampleGeometry(new THREE.IcosahedronGeometry(2.2, 1), count),
     projects: waveform(count),
-    now: sampleGeometry(new THREE.TorusKnotGeometry(1.5, 0.4, 200, 24), count),
     skills: network(count),
     experience: path(count),
     contact: envelope(count),

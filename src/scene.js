@@ -14,9 +14,8 @@ const WIDE = {
   home: { x: 0.46, y: 0.9, s: 0.85, a: 1 },
   about: { x: 0, y: 0, s: 1.35, a: 0.3 },
   projects: { x: 0, y: 0, s: 1.4, a: 0.25 },
-  now: { x: 0.45, y: 0, s: 1, a: 0.8 },
   skills: { x: 0, y: 0, s: 1.3, a: 0.18 },
-  experience: { x: 0.45, y: 0, s: 1, a: 0.75 },
+  experience: { x: 0, y: 0, s: 1.4, a: 0.25 },
   contact: { x: 0, y: 0, s: 1.9, a: 0.28 },
 };
 
@@ -26,7 +25,6 @@ export async function initScene() {
 
   initScroll();
   initHeadline();
-  initPinnedProjects();
 
   const canvas = document.querySelector('#webgl');
   // Throws when WebGL is unavailable; main.js then falls back to the CSS gradient.
@@ -122,7 +120,7 @@ export async function initScene() {
     const t = ms / 1000;
     uniforms.uTime.value = t;
     // gentle sway keeps the name readable; faster spin for the abstract shapes
-    const spinning = section === 'about' || section === 'skills' || section === 'now';
+    const spinning = section === 'about' || section === 'skills';
     const target = spinning ? swarm.points.rotation.y + 0.004 : Math.sin(t * 0.35) * 0.22;
     swarm.points.rotation.y = spinning ? target : THREE.MathUtils.lerp(swarm.points.rotation.y % (Math.PI * 2), target, 0.04);
     const flying = section === 'experience';
@@ -149,35 +147,5 @@ function initHeadline() {
   gsap.from(split.chars, {
     yPercent: 60, rotateX: -90, opacity: 0, stagger: 0.018, duration: 0.7, ease: 'back.out(1.6)',
     onComplete: () => split.revert(),
-  });
-}
-
-// Desktop only: the section pins and the cards slide sideways
-function initPinnedProjects() {
-  const section = document.querySelector('#projects-pin');
-  const track = document.querySelector('#track');
-
-  gsap.matchMedia().add('(min-width: 1024px) and (min-height: 740px)', () => {
-    section.classList.add('pinned');
-    const distance = () => Math.max(0, track.scrollWidth - innerWidth);
-    const tween = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: { trigger: section, pin: true, scrub: 0.6, end: () => `+=${distance()}`, invalidateOnRefresh: true },
-    });
-    // Keyboard users: bring a focused card into view
-    const onFocus = (e) => {
-      const card = e.target.closest('.project');
-      if (!card || !distance()) return;
-      const { start, end } = tween.scrollTrigger;
-      const progress = Math.min(1, Math.max(0, (card.offsetLeft - 80) / distance()));
-      section.querySelector('.track-wrap').scrollLeft = 0;
-      scrollTo({ top: start + (end - start) * progress, behavior: 'instant' });
-    };
-    track.addEventListener('focusin', onFocus);
-    return () => {
-      track.removeEventListener('focusin', onFocus);
-      section.classList.remove('pinned');
-    };
   });
 }
