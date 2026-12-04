@@ -1,33 +1,20 @@
-# Bhanu Prasad - Professional Portfolio
+# G Bhanu Prasad · Portfolio
 
-Welcome to my personal portfolio! This repository contains the source code for my professional portfolio website, designed to showcase my projects, skills, and AI/full-stack development work.
+AI Engineer portfolio with a Three.js particle swarm that rebuilds itself for each section.
 
-## Features
+**Live:** https://portfolio-theta-nine-94.vercel.app/
 
-- **Responsive Design**: Optimized for both desktop and mobile viewing.
-- **Modern UI**: Clean and professional interface built with modern web technologies.
-- **Project Showcase**: Highlights my latest work and technical capabilities.
+## Stack
+Vite · Three.js · GSAP (ScrollTrigger, SplitText) · Lenis
 
-## Tech Stack
+## Run locally
+```bash
+npm install
+npm run dev      # development server
+npm run build    # production build in dist/
+```
 
-- HTML5
-- CSS3
-- JavaScript
-
-## Getting Started
-
-To run this project locally:
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/gundabathinabhanuprasad/portfolio.git
-   ```
-2. Open `index.html` in your web browser.
-
-## Deployment
-
-This project is configured and ready to be deployed on Vercel.
-
-## Contact
-
-Feel free to reach out to me through my portfolio's contact form.
+## Notes
+- The 3D layer is lazy-loaded and skipped when the visitor prefers reduced motion.
+- Replace `public/resume/G_Bhanu_Prasad_Resume.pdf` to update the resume.
+- Pushing to `main` deploys to Vercel.
