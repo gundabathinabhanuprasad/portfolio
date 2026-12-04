@@ -1,6 +1,6 @@
 # G Bhanu Prasad · Portfolio
 
-AI Engineer portfolio with a Three.js particle swarm that rebuilds itself for each section.
+Portfolio with a Three.js particle swarm that rebuilds itself for each section.
 
 **Live:** https://portfolio-theta-nine-94.vercel.app/
 
